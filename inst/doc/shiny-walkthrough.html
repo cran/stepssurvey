@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Abhijit Pakhare" />
+
+<meta name="date" content="2026-05-06" />
+
+<title>Interactive Analysis with the Shiny App</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Interactive Analysis with the Shiny
+App</h1>
+<h4 class="author">Abhijit Pakhare</h4>
+<h4 class="date">2026-05-06</h4>
+
+
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p>The <code>stepssurvey</code> package includes a Shiny web application
+that provides a guided, point-and-click interface for analysing WHO
+STEPS survey data. It calls the same functions available in the R API,
+so results are identical whether you use the app or write scripts.</p>
+<p>The app is designed for public health professionals who may not write
+R code but need to produce standardised STEPS outputs.</p>
+<div id="launching-the-app" class="section level3">
+<h3>Launching the app</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(stepssurvey)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">run_app</span>()</span></code></pre></div>
+<p>This opens a browser window with a six-tab workflow. Each tab
+corresponds to one stage of the pipeline: <strong>Data &amp;
+Settings</strong>, <strong>Clean</strong>, <strong>Design</strong>,
+<strong>Indicators</strong>, <strong>Visualise</strong>, and
+<strong>Reports</strong>.</p>
+<p>Work through the tabs from left to right. Each tab activates once the
+previous step has completed successfully.</p>
+</div>
+</div>
+<div id="tab-1-data-settings" class="section level2">
+<h2>Tab 1: Data &amp; Settings</h2>
+<p>This is where you load your STEPS data.</p>
+<div id="uploading-a-data-file" class="section level3">
+<h3>Uploading a data file</h3>
+<p>Click <strong>Browse</strong> and select your file. Supported formats
+are CSV (<code>.csv</code>), Excel (<code>.xlsx</code>), Stata
+(<code>.dta</code>), and SPSS (<code>.sav</code>). SPSS is the most
+common format for STEPS data exported from Epi Info.</p>
+<p>After upload, you will see:</p>
+<ul>
+<li><strong>Raw data preview</strong> – a scrollable table showing the
+first 100 rows so you can verify the file loaded correctly.</li>
+<li><strong>Detected columns</strong> – a table showing which STEPS
+variables were auto-detected and which column in your data they map
+to.</li>
+</ul>
+</div>
+<div id="using-demo-data" class="section level3">
+<h3>Using demo data</h3>
+<p>If you do not have a STEPS data file, click <strong>Use demo
+data</strong> to load a realistic simulated dataset with 3,000
+observations. This is useful for exploring the app and understanding the
+outputs before running your own data.</p>
+</div>
+<div id="column-overrides" class="section level3">
+<h3>Column overrides</h3>
+<p>The auto-detection system recognises standard WHO STEPS variable
+codes from both instrument v3.1 and v3.2. However, some country datasets
+use non-standard names. If a variable is marked “not found”, use the
+dropdown menus under <strong>Column overrides</strong> to manually
+select the correct column from your data.</p>
+<p>Key variables to check:</p>
+<table>
+<colgroup>
+<col width="27%" />
+<col width="29%" />
+<col width="43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>What it is</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>age</code></td>
+<td>Respondent age in years</td>
+<td>Required for age group classification</td>
+</tr>
+<tr class="even">
+<td><code>sex</code></td>
+<td>Respondent sex</td>
+<td>Required for sex-stratified tables</td>
+</tr>
+<tr class="odd">
+<td><code>weight_step1</code></td>
+<td>Sampling weight (Step 1)</td>
+<td>Needed for correct weighted estimates</td>
+</tr>
+<tr class="even">
+<td><code>psu</code></td>
+<td>Primary sampling unit / cluster</td>
+<td>Needed for correct standard errors</td>
+</tr>
+<tr class="odd">
+<td><code>tobacco_current</code></td>
+<td>Current tobacco smoking</td>
+<td>Core Step 1 indicator</td>
+</tr>
+<tr class="even">
+<td><code>sbp1</code></td>
+<td>First SBP reading</td>
+<td>Core Step 2 indicator</td>
+</tr>
+<tr class="odd">
+<td><code>fasting_glucose</code></td>
+<td>Fasting blood glucose</td>
+<td>Core Step 3 indicator</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="survey-settings" class="section level3">
+<h3>Survey settings</h3>
+<p>Set the country name, survey year, and target age range (default
+18–69 years) in the settings panel. These appear in the report headers
+and determine which observations are included in the analysis.</p>
+</div>
+</div>
+<div id="tab-2-clean" class="section level2">
+<h2>Tab 2: Clean</h2>
+<p>Click the <strong>Clean</strong> button to process the raw data. The
+cleaning step:</p>
+<ul>
+<li>Restricts the sample to the specified age range</li>
+<li>Creates WHO standard age groups (18–24, 25–34, … 65+)</li>
+<li>Harmonises sex coding to Male/Female</li>
+<li>Derives all binary indicators (raised BP, overweight, etc.)</li>
+<li>Computes BMI, mean blood pressure, MET-minutes/week, and other
+continuous measures</li>
+</ul>
+<p>After cleaning, you will see:</p>
+<ul>
+<li><strong>Row counts</strong> – how many observations were retained
+versus excluded</li>
+<li><strong>Clean data preview</strong> – a table of the processed data
+with all derived variables</li>
+</ul>
+<p>If cleaning fails, check the console output (or R Studio console) for
+messages about which variables were missing or had unexpected
+values.</p>
+</div>
+<div id="tab-3-design" class="section level2">
+<h2>Tab 3: Design</h2>
+<p>This tab creates the complex survey design object that ensures all
+estimates account for the sampling weights, stratification, and
+clustering used in STEPS surveys.</p>
+<p>The app automatically detects the survey design complexity:</p>
+<ul>
+<li><strong>Full complex design</strong> if weight, stratum, and PSU
+columns are present</li>
+<li><strong>Weights only</strong> if no stratification or clustering
+information is found</li>
+<li><strong>Unweighted</strong> if no weight column is present (not
+recommended)</li>
+</ul>
+<p>You will see a summary confirming which design was created. Extreme
+weights are automatically trimmed to prevent individual observations
+from dominating the estimates.</p>
+</div>
+<div id="tab-4-indicators" class="section level2">
+<h2>Tab 4: Indicators</h2>
+<p>Click <strong>Compute indicators</strong> to calculate all weighted
+prevalence estimates and means across six domains:</p>
+<ul>
+<li>Tobacco use (current, daily, smokeless, second-hand exposure)</li>
+<li>Alcohol consumption (current, heavy episodic, mean drinks)</li>
+<li>Diet and Physical Activity (fruit/vegetable intake,
+MET-minutes)</li>
+<li>Anthropometry (BMI, waist circumference, overweight/obesity)</li>
+<li>Blood Pressure (mean SBP/DBP, raised BP, treatment cascade)</li>
+<li>Biochemical (glucose, cholesterol, HDL, triglycerides)</li>
+</ul>
+<p>After computation, you will see:</p>
+<ul>
+<li><strong>Value boxes</strong> showing the number of indicators
+computed and key headline figures</li>
+<li><strong>Key indicators table</strong> – a summary table of all
+headline prevalences with 95% confidence intervals, downloadable as
+CSV</li>
+</ul>
+</div>
+<div id="tab-5-visualise" class="section level2">
+<h2>Tab 5: Visualise</h2>
+<p>This tab displays pre-built charts. All plots use the WHO STEPS
+colour palette and <code>theme_steps()</code> styling.</p>
+<div id="available-charts" class="section level3">
+<h3>Available charts</h3>
+<ul>
+<li><strong>Overview</strong> – horizontal bar chart of all key
+indicators with 95% CIs, sorted by prevalence</li>
+<li><strong>By sex</strong> – grouped bar charts comparing Men vs Women
+for tobacco, blood pressure, obesity, and glucose</li>
+<li><strong>By age</strong> – line charts with confidence bands showing
+how blood pressure and obesity vary across age groups</li>
+<li><strong>Sex dashboard</strong> – a combined 2×2 panel of the most
+important sex-stratified indicators</li>
+</ul>
+<p>If a particular chart is not available (because the underlying data
+was missing), a “not available” message is shown instead of an
+error.</p>
+</div>
+</div>
+<div id="tab-6-reports" class="section level2">
+<h2>Tab 6: Reports</h2>
+<p>This is the final step. Click <strong>Generate report</strong> to
+produce both reports.</p>
+<div id="what-happens-when-you-click-generate" class="section level3">
+<h3>What happens when you click Generate</h3>
+<p>The app runs a pipeline that:</p>
+<ol style="list-style-type: decimal">
+<li>Re-cleans the data and rebuilds the survey design</li>
+<li>Computes all indicators and builds summary tables</li>
+<li>Computes the full WHO table registry (~60 detailed 3-panel
+tables)</li>
+<li>Generates plots</li>
+<li>Renders both Word documents</li>
+</ol>
+<p>A status message keeps you informed of progress. The full process
+typically takes 30–90 seconds depending on sample size.</p>
+</div>
+<div id="two-reports" class="section level3">
+<h3>Two reports</h3>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="30%" />
+<col width="38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Report</th>
+<th>Button</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Summary Report</strong></td>
+<td>Download Summary Report</td>
+<td>Executive summary, narrative by domain, embedded charts,
+recommendations, methodology</td>
+</tr>
+<tr class="even">
+<td><strong>Detailed Data Book</strong></td>
+<td>Download Data Book</td>
+<td>Complete WHO 3-panel tables (Men | Women | Both Sexes) by age group,
+organised by STEPS step</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="summary-report" class="section level3">
+<h3>Summary Report</h3>
+<p>The country report includes:</p>
+<ul>
+<li><strong>Key Findings table</strong> listing all headline indicators
+with 95% CIs</li>
+<li><strong>Domain sections</strong> for Tobacco, Physical Activity,
+Obesity, Blood Pressure, Blood Glucose, and Cholesterol – each with an
+inline prevalence estimate and an embedded chart</li>
+<li><strong>Recommendations</strong> aligned with WHO best-buy
+interventions</li>
+<li><strong>Methodology</strong> section describing the survey design
+and analysis</li>
+</ul>
+</div>
+<div id="detailed-data-book" class="section level3">
+<h3>Detailed Data Book</h3>
+<p>The data book follows the WHO STEPS standard layout with tables
+organised by survey step:</p>
+<ul>
+<li><strong>Step 1: Behavioural</strong> – Tobacco (smoking status,
+smokeless, quit attempts, second-hand exposure), Alcohol (drinking
+patterns, heavy episodic), Diet (fruit/vegetable, salt), Physical
+Activity (total minutes, domain breakdown, insufficient PA)</li>
+<li><strong>Step 1.5: Health History</strong> – BP/glucose/cholesterol
+screening and diagnosis cascades, CVD history, lifestyle advice</li>
+<li><strong>Step 2: Physical Measurements</strong> – Mean BP, raised BP,
+treatment cascade, BMI classifications, waist/hip measurements</li>
+<li><strong>Step 3: Biochemical</strong> – Fasting glucose (impaired +
+raised), treatment cascade, total cholesterol, HDL, triglycerides</li>
+<li><strong>Combined Risk Factors</strong> – summary of 0, 1–2, and 3–5
+concurrent risk factors</li>
+</ul>
+<p>Every table uses the 3-panel format:</p>
+<pre><code>Age Group | Men          | Women        | Both Sexes
+18-24     | 4.3% (2-6.5)| 0% (0-0)     | 1.8% (0.8-2.8)
+25-34     | ...          | ...          | ...
+...
+18-69     | ...          | ...          | ...</code></pre>
+</div>
+<div id="additional-downloads" class="section level3">
+<h3>Additional downloads</h3>
+<ul>
+<li><strong>Download tables &amp; plots</strong> – a ZIP file containing
+all pre-computed RDS files (indicators, tables, plots) for further
+analysis in R</li>
+</ul>
+</div>
+</div>
+<div id="tips-and-troubleshooting" class="section level2">
+<h2>Tips and troubleshooting</h2>
+<div id="the-app-shows-an-error-on-upload" class="section level3">
+<h3>The app shows an error on upload</h3>
+<p>If you see <code>dim&lt;-.haven_labelled() not supported</code>, this
+was a known issue with SPSS files that has been fixed. Make sure you are
+running the latest version of the package
+(<code>devtools::load_all(&quot;.&quot;)</code> or reinstall from GitHub).</p>
+</div>
+<div id="charts-dont-display-or-show-figure-margins-too-large" class="section level3">
+<h3>Charts don’t display or show “figure margins too large”</h3>
+<p>This happens when the RStudio Viewer pane is too narrow. Open the app
+in a full browser window instead: after <code>run_app()</code>, click
+“Open in Browser” in the Viewer toolbar.</p>
+</div>
+<div id="physical-activity-shows-not-available" class="section level3">
+<h3>Physical Activity shows “not available”</h3>
+<p>The Summary Report derives the insufficient PA indicator from
+MET-minutes/week. If your dataset has raw GPAQ items (P1–P16) but no
+pre-computed <code>met_total</code>, the package now computes
+MET-minutes/week automatically using WHO MET multipliers (8 for
+vigorous, 4 for moderate/transport activities). Ensure your GPAQ columns
+are correctly mapped in Tab 1.</p>
+</div>
+<div id="some-tables-are-empty-in-the-data-book" class="section level3">
+<h3>Some tables are empty in the Data Book</h3>
+<p>Tables are only produced when the required variables are present in
+the data. For example, CVD risk tables require both clinical
+measurements and a risk scoring algorithm. Missing tables show “No data
+available for this section.”</p>
+</div>
+<div id="can-i-customise-the-report-templates" class="section level3">
+<h3>Can I customise the report templates?</h3>
+<p>Yes. The R Markdown templates are located in <code>inst/rmd/</code>
+within the package source:</p>
+<ul>
+<li><code>country_report.Rmd</code> – Summary Report</li>
+<li><code>data_book.Rmd</code> – Detailed Data Book</li>
+<li><code>fact_sheet.Rmd</code> – Fact Sheet</li>
+</ul>
+<p>Copy the template you want to modify, edit it, and pass the path via
+the config object.</p>
+</div>
+</div>
+<div id="comparison-shiny-app-vs-r-scripting" class="section level2">
+<h2>Comparison: Shiny app vs R scripting</h2>
+<table>
+<colgroup>
+<col width="29%" />
+<col width="35%" />
+<col width="35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Shiny App</th>
+<th>R Scripts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Audience</td>
+<td>Non-coders, quick analysis</td>
+<td>R users, reproducible workflows</td>
+</tr>
+<tr class="even">
+<td>Column mapping</td>
+<td>Interactive dropdowns</td>
+<td><code>detect_steps_columns()</code> + manual overrides</td>
+</tr>
+<tr class="odd">
+<td>Customisation</td>
+<td>Limited to built-in options</td>
+<td>Full control over every step</td>
+</tr>
+<tr class="even">
+<td>Batch processing</td>
+<td>One dataset at a time</td>
+<td>Loop over multiple datasets</td>
+</tr>
+<tr class="odd">
+<td>Reproducibility</td>
+<td>Manual (same clicks each time)</td>
+<td>Full script = full reproducibility</td>
+</tr>
+<tr class="even">
+<td>Output</td>
+<td>Word reports via browser</td>
+<td>Word, HTML, PDF, or custom formats</td>
+</tr>
+</tbody>
+</table>
+<p>For routine country-level STEPS analysis, the Shiny app is the
+fastest path. For multi-country comparisons, methodological research, or
+custom indicators, use the R API documented in
+<code>vignette(&quot;stepssurvey-guide&quot;)</code>.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Abhijit Pakhare" />
+
+<meta name="date" content="2026-05-06" />
+
+<title>Preparing STEPS Data for Analysis</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Preparing STEPS Data for Analysis</h1>
+<h4 class="author">Abhijit Pakhare</h4>
+<h4 class="date">2026-05-06</h4>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>This guide helps you prepare your WHO STEPS survey data file for use
+with the <code>stepssurvey</code> package. It covers the variables the
+package expects, how auto-detection works, common data quality issues,
+and how to resolve mismatches between your data and the package
+expectations.</p>
+<p>The package is designed to work with STEPS data from any country,
+regardless of instrument version (v3.1 or v3.2) or data management
+system (Epi Info, SPSS, Stata, Excel).</p>
+</div>
+<div id="supported-file-formats" class="section level2">
+<h2>Supported file formats</h2>
+<table>
+<colgroup>
+<col width="16%" />
+<col width="22%" />
+<col width="33%" />
+<col width="27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Extension</th>
+<th>Typical source</th>
+<th>Reader used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SPSS</td>
+<td><code>.sav</code></td>
+<td>WHO STEPS data entry / Epi Info export</td>
+<td><code>haven::read_spss()</code></td>
+</tr>
+<tr class="even">
+<td>Stata</td>
+<td><code>.dta</code></td>
+<td>WHO analysis template</td>
+<td><code>haven::read_dta()</code></td>
+</tr>
+<tr class="odd">
+<td>Excel</td>
+<td><code>.xlsx</code></td>
+<td>Custom data entry</td>
+<td><code>readxl::read_excel()</code></td>
+</tr>
+<tr class="even">
+<td>CSV</td>
+<td><code>.csv</code></td>
+<td>Any spreadsheet export</td>
+<td><code>readr::read_csv()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation</strong>: Use the <code>.sav</code> file
+directly as exported from your data management system. The package
+preserves SPSS variable labels during column detection (to disambiguate
+codes like A1 that mean different things across versions) and then
+strips them before analysis to avoid compatibility issues.</p>
+</div>
+<div id="minimum-required-variables" class="section level2">
+<h2>Minimum required variables</h2>
+<p>At a minimum, the package needs <strong>age</strong> and
+<strong>sex</strong> to produce any output. Beyond that, each additional
+variable you provide enables more indicators and tables.</p>
+<div id="essential-required" class="section level3">
+<h3>Essential (required)</h3>
+<table>
+<colgroup>
+<col width="27%" />
+<col width="36%" />
+<col width="36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>STEPS codes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Age</td>
+<td><code>C3</code> (v3.2), <code>age</code>, <code>c1</code>
+(v3.1)</td>
+<td>Respondent age in completed years</td>
+</tr>
+<tr class="even">
+<td>Sex</td>
+<td><code>C1</code> (v3.2), <code>sex</code>, <code>gender</code>,
+<code>c2</code> (v3.1)</td>
+<td>Male/Female coding (1/2, M/F, or text)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="strongly-recommended" class="section level3">
+<h3>Strongly recommended</h3>
+<table>
+<colgroup>
+<col width="27%" />
+<col width="36%" />
+<col width="36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>STEPS codes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sampling weight (Step 1)</td>
+<td><code>WStep1</code>, <code>wt_final</code>,
+<code>sampleweight</code></td>
+<td>Probability weight for behavioural module</td>
+</tr>
+<tr class="even">
+<td>Sampling weight (Step 2)</td>
+<td><code>WStep2</code></td>
+<td>Weight for physical measurements</td>
+</tr>
+<tr class="odd">
+<td>Sampling weight (Step 3)</td>
+<td><code>WStep3</code></td>
+<td>Weight for biochemical measurements</td>
+</tr>
+<tr class="even">
+<td>PSU / Cluster</td>
+<td><code>psu</code>, <code>cluster</code>, <code>I1</code>,
+<code>ea_id</code></td>
+<td>Primary sampling unit identifier</td>
+</tr>
+<tr class="odd">
+<td>Stratum</td>
+<td><code>stratum</code>, <code>strata</code>, <code>district</code>,
+<code>region</code></td>
+<td>Stratification variable</td>
+</tr>
+</tbody>
+</table>
+<p>If only one weight column is present, it is used for all three steps.
+If no weight is found, the package assumes equal weights (simple random
+sample).</p>
+</div>
+<div id="step-1-behavioural-risk-factors" class="section level3">
+<h3>Step 1: Behavioural risk factors</h3>
+<p><strong>Tobacco:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>v3.1 code</th>
+<th>v3.2 code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Current smoker</td>
+<td>T1</td>
+<td>T1</td>
+<td>Currently smoke tobacco (yes/no)</td>
+</tr>
+<tr class="even">
+<td>Daily smoker</td>
+<td>T2</td>
+<td>T2</td>
+<td>Smoke daily (yes/no)</td>
+</tr>
+<tr class="odd">
+<td>Age started</td>
+<td>T3</td>
+<td>T3</td>
+<td>Age of smoking initiation</td>
+</tr>
+<tr class="even">
+<td>Cigarettes/day</td>
+<td>T5a</td>
+<td>T5a</td>
+<td>Manufactured cigarettes per day</td>
+</tr>
+<tr class="odd">
+<td>Quit attempt</td>
+<td>T6</td>
+<td>T6</td>
+<td>Tried to quit in past 12 months</td>
+</tr>
+<tr class="even">
+<td>Past smoker</td>
+<td>T8</td>
+<td>T8</td>
+<td>Ever smoked in the past</td>
+</tr>
+<tr class="odd">
+<td>Smokeless tobacco</td>
+<td>T12/T15</td>
+<td>T12</td>
+<td>Current smokeless use</td>
+</tr>
+<tr class="even">
+<td>Second-hand (home)</td>
+<td>T17</td>
+<td>T17</td>
+<td>Exposure to smoke at home</td>
+</tr>
+<tr class="odd">
+<td>Second-hand (work)</td>
+<td>T18</td>
+<td>T18</td>
+<td>Exposure to smoke at workplace</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Alcohol:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>v3.1 code</th>
+<th>v3.2 code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ever consumed</td>
+<td>–</td>
+<td>A1</td>
+<td>Lifetime alcohol consumption</td>
+</tr>
+<tr class="even">
+<td>Past 12 months</td>
+<td>A2/A4</td>
+<td>A2</td>
+<td>Consumed in past year</td>
+</tr>
+<tr class="odd">
+<td>Current (30 days)</td>
+<td>A1</td>
+<td>A5</td>
+<td>Consumed in past 30 days</td>
+</tr>
+<tr class="even">
+<td>Occasions (30 days)</td>
+<td>A6</td>
+<td>A6</td>
+<td>Number of drinking occasions</td>
+</tr>
+<tr class="odd">
+<td>Drinks per occasion</td>
+<td>A7</td>
+<td>A7</td>
+<td>Typical number of drinks</td>
+</tr>
+<tr class="even">
+<td>Heavy episodic</td>
+<td>–</td>
+<td>A9</td>
+<td>Times with 6+ drinks (30 days)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note on A1/A5 ambiguity</strong>: In v3.1, <code>A1</code>
+means “current drinker (past 30 days)”. In v3.2, <code>A1</code> means
+“ever consumed alcohol” and <code>A5</code> is “past 30 days”. The
+package uses SPSS variable labels to disambiguate when the column code
+alone is ambiguous. This is one reason why <code>.sav</code> files
+(which carry labels) work better than plain CSV.</p>
+<p><strong>Diet:</strong></p>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="24%" />
+<col width="24%" />
+<col width="28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>v3.1 code</th>
+<th>v3.2 code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fruit days/week</td>
+<td>D1</td>
+<td>D1</td>
+<td>Days eating fruit in typical week</td>
+</tr>
+<tr class="even">
+<td>Fruit servings/day</td>
+<td>D2</td>
+<td>D2</td>
+<td>Servings of fruit on those days</td>
+</tr>
+<tr class="odd">
+<td>Vegetable days/week</td>
+<td>D3</td>
+<td>D3</td>
+<td>Days eating vegetables</td>
+</tr>
+<tr class="even">
+<td>Vegetable servings/day</td>
+<td>D4</td>
+<td>D4</td>
+<td>Servings of vegetables on those days</td>
+</tr>
+<tr class="odd">
+<td>Salt at table</td>
+<td>D5</td>
+<td>D5</td>
+<td>Frequency of adding salt</td>
+</tr>
+<tr class="even">
+<td>Processed salt food</td>
+<td>D7</td>
+<td>D7</td>
+<td>Frequency of processed salty food</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Physical Activity (GPAQ):</strong></p>
+<table>
+<colgroup>
+<col width="29%" />
+<col width="32%" />
+<col width="38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>v3.2 code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vigorous work (y/n)</td>
+<td>P1</td>
+<td>Does vigorous work activity</td>
+</tr>
+<tr class="even">
+<td>Vigorous work days</td>
+<td>P2</td>
+<td>Days per week</td>
+</tr>
+<tr class="odd">
+<td>Vigorous work hours</td>
+<td>P3a</td>
+<td>Hours per day</td>
+</tr>
+<tr class="even">
+<td>Vigorous work minutes</td>
+<td>P3b</td>
+<td>Minutes per day</td>
+</tr>
+<tr class="odd">
+<td>Moderate work (y/n)</td>
+<td>P4</td>
+<td>Does moderate work activity</td>
+</tr>
+<tr class="even">
+<td>Moderate work days</td>
+<td>P5</td>
+<td>Days per week</td>
+</tr>
+<tr class="odd">
+<td>Moderate work hours</td>
+<td>P6a</td>
+<td>Hours per day</td>
+</tr>
+<tr class="even">
+<td>Moderate work minutes</td>
+<td>P6b</td>
+<td>Minutes per day</td>
+</tr>
+<tr class="odd">
+<td>Transport (y/n)</td>
+<td>P7</td>
+<td>Walks or cycles for transport</td>
+</tr>
+<tr class="even">
+<td>Transport days</td>
+<td>P8</td>
+<td>Days per week</td>
+</tr>
+<tr class="odd">
+<td>Transport hours</td>
+<td>P9a</td>
+<td>Hours per day</td>
+</tr>
+<tr class="even">
+<td>Transport minutes</td>
+<td>P9b</td>
+<td>Minutes per day</td>
+</tr>
+<tr class="odd">
+<td>Vigorous recreation (y/n)</td>
+<td>P10</td>
+<td>Does vigorous recreational activity</td>
+</tr>
+<tr class="even">
+<td>Vigorous recreation days</td>
+<td>P11</td>
+<td>Days per week</td>
+</tr>
+<tr class="odd">
+<td>Vigorous recreation hours</td>
+<td>P12a</td>
+<td>Hours per day</td>
+</tr>
+<tr class="even">
+<td>Vigorous recreation minutes</td>
+<td>P12b</td>
+<td>Minutes per day</td>
+</tr>
+<tr class="odd">
+<td>Moderate recreation (y/n)</td>
+<td>P13</td>
+<td>Does moderate recreational activity</td>
+</tr>
+<tr class="even">
+<td>Moderate recreation days</td>
+<td>P14</td>
+<td>Days per week</td>
+</tr>
+<tr class="odd">
+<td>Moderate recreation hours</td>
+<td>P15a</td>
+<td>Hours per day</td>
+</tr>
+<tr class="even">
+<td>Moderate recreation minutes</td>
+<td>P15b</td>
+<td>Minutes per day</td>
+</tr>
+<tr class="odd">
+<td>Sedentary hours</td>
+<td>P16a</td>
+<td>Sitting time, hours per day</td>
+</tr>
+<tr class="even">
+<td>Sedentary minutes</td>
+<td>P16b</td>
+<td>Sitting time, minutes per day</td>
+</tr>
+</tbody>
+</table>
+<p>The package computes MET-minutes/week from these raw items using WHO
+MET multipliers: vigorous activities × 8 MET, moderate and transport
+activities × 4 MET. The <code>insufficient_pa</code> indicator (&lt; 600
+MET-minutes/week) is then derived automatically.</p>
+<p>If your dataset already has a pre-computed <code>met_total</code>
+variable, the package uses it directly instead of calculating from raw
+items.</p>
+</div>
+<div id="step-2-physical-measurements" class="section level3">
+<h3>Step 2: Physical measurements</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>v3.1 code</th>
+<th>v3.2 code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Height (cm)</td>
+<td>M1</td>
+<td>M11</td>
+<td>Standing height</td>
+</tr>
+<tr class="even">
+<td>Weight (kg)</td>
+<td>M2</td>
+<td>M12</td>
+<td>Body weight</td>
+</tr>
+<tr class="odd">
+<td>Waist (cm)</td>
+<td>M3</td>
+<td>M14</td>
+<td>Waist circumference</td>
+</tr>
+<tr class="even">
+<td>Hip (cm)</td>
+<td>–</td>
+<td>M15</td>
+<td>Hip circumference</td>
+</tr>
+<tr class="odd">
+<td>SBP reading 1</td>
+<td>B1</td>
+<td>M4a</td>
+<td>First systolic BP</td>
+</tr>
+<tr class="even">
+<td>SBP reading 2</td>
+<td>B3</td>
+<td>M5a</td>
+<td>Second systolic BP</td>
+</tr>
+<tr class="odd">
+<td>SBP reading 3</td>
+<td>B5</td>
+<td>M6a</td>
+<td>Third systolic BP</td>
+</tr>
+<tr class="even">
+<td>DBP reading 1</td>
+<td>B2</td>
+<td>M4b</td>
+<td>First diastolic BP</td>
+</tr>
+<tr class="odd">
+<td>DBP reading 2</td>
+<td>B4</td>
+<td>M5b</td>
+<td>Second diastolic BP</td>
+</tr>
+<tr class="even">
+<td>DBP reading 3</td>
+<td>B6</td>
+<td>M6b</td>
+<td>Third diastolic BP</td>
+</tr>
+<tr class="odd">
+<td>BP medication</td>
+<td>B7/H3</td>
+<td>M7</td>
+<td>Currently on antihypertensives</td>
+</tr>
+<tr class="even">
+<td>Heart rate 1</td>
+<td>–</td>
+<td>M16a</td>
+<td>First heart rate reading</td>
+</tr>
+<tr class="odd">
+<td>Heart rate 2</td>
+<td>–</td>
+<td>M16b</td>
+<td>Second heart rate reading</td>
+</tr>
+<tr class="even">
+<td>Heart rate 3</td>
+<td>–</td>
+<td>M16c</td>
+<td>Third heart rate reading</td>
+</tr>
+</tbody>
+</table>
+<p>Blood pressure: The package averages the last two of three readings
+(WHO protocol). If only two readings are available, their average is
+used. If only one reading is available, it is used directly.</p>
+</div>
+<div id="step-3-biochemical-measurements" class="section level3">
+<h3>Step 3: Biochemical measurements</h3>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="24%" />
+<col width="24%" />
+<col width="28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>v3.1 code</th>
+<th>v3.2 code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fasting glucose</td>
+<td>C1</td>
+<td>B5</td>
+<td>Fasting blood glucose (mmol/L)</td>
+</tr>
+<tr class="even">
+<td>Diabetes meds</td>
+<td>C5</td>
+<td>B6/H8</td>
+<td>Currently on diabetes medication</td>
+</tr>
+<tr class="odd">
+<td>Total cholesterol</td>
+<td>C6</td>
+<td>B8</td>
+<td>Total cholesterol (mmol/L)</td>
+</tr>
+<tr class="even">
+<td>Cholesterol meds</td>
+<td>C10</td>
+<td>B9/H14</td>
+<td>Currently on cholesterol medication</td>
+</tr>
+<tr class="odd">
+<td>HDL cholesterol</td>
+<td>–</td>
+<td>B17</td>
+<td>HDL cholesterol (mmol/L)</td>
+</tr>
+<tr class="even">
+<td>Triglycerides</td>
+<td>–</td>
+<td>B16</td>
+<td>Fasting triglycerides (mmol/L)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="health-history-h-codes" class="section level3">
+<h3>Health history (H-codes)</h3>
+<table>
+<colgroup>
+<col width="34%" />
+<col width="20%" />
+<col width="44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BP ever measured</td>
+<td>H1</td>
+<td>Ever had BP measured by health worker</td>
+</tr>
+<tr class="even">
+<td>BP diagnosed</td>
+<td>H2a</td>
+<td>Ever told by doctor that BP is raised</td>
+</tr>
+<tr class="odd">
+<td>Glucose ever measured</td>
+<td>H6</td>
+<td>Ever had blood sugar measured</td>
+</tr>
+<tr class="even">
+<td>DM diagnosed</td>
+<td>H7a</td>
+<td>Ever told by doctor that blood sugar is raised</td>
+</tr>
+<tr class="odd">
+<td>Cholesterol ever measured</td>
+<td>H12</td>
+<td>Ever had cholesterol measured</td>
+</tr>
+<tr class="even">
+<td>Cholesterol diagnosed</td>
+<td>H13a</td>
+<td>Ever told by doctor that cholesterol is raised</td>
+</tr>
+<tr class="odd">
+<td>CVD history</td>
+<td>H17</td>
+<td>History of heart attack, angina, or stroke</td>
+</tr>
+<tr class="even">
+<td>Aspirin use</td>
+<td>H18</td>
+<td>Currently taking aspirin regularly</td>
+</tr>
+<tr class="odd">
+<td>Statin use</td>
+<td>H19</td>
+<td>Currently taking statins regularly</td>
+</tr>
+<tr class="even">
+<td>Advised: quit tobacco</td>
+<td>H20a</td>
+<td>Doctor/health worker advised to quit tobacco</td>
+</tr>
+<tr class="odd">
+<td>Advised: reduce salt</td>
+<td>H20b</td>
+<td>Advised to reduce salt intake</td>
+</tr>
+<tr class="even">
+<td>Advised: eat fruit/veg</td>
+<td>H20c</td>
+<td>Advised to eat more fruit/vegetables</td>
+</tr>
+<tr class="odd">
+<td>Advised: reduce fat</td>
+<td>H20d</td>
+<td>Advised to reduce dietary fat</td>
+</tr>
+<tr class="even">
+<td>Advised: more PA</td>
+<td>H20e</td>
+<td>Advised to increase physical activity</td>
+</tr>
+<tr class="odd">
+<td>Advised: healthy weight</td>
+<td>H20f</td>
+<td>Advised to maintain healthy body weight</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="how-auto-detection-works" class="section level2">
+<h2>How auto-detection works</h2>
+<p>When you call <code>detect_steps_columns(data)</code> (or upload a
+file in the Shiny app), the package searches for each expected variable
+using a prioritised alias list. For example, the fasting glucose
+variable is searched for as:</p>
+<pre><code>b5, b5_mmol, c1_mmol, fasting_glucose, glucose_fasting, fbg, fpg</code></pre>
+<p>The search is case-insensitive and uses the column names after
+<code>janitor::clean_names()</code> has standardised them.</p>
+<p>For ambiguous codes (like A1 which means different things in v3.1 vs
+v3.2), the package also checks the SPSS variable label to disambiguate.
+This is why <code>.sav</code> files produce the most reliable
+auto-detection.</p>
+<p>After detection, you can inspect the mapping:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>raw  <span class="ot">&lt;-</span> <span class="fu">import_steps_data</span>(<span class="st">&quot;my_data.sav&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">detect_steps_columns</span>(raw)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co"># See all detected columns</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">str</span>(cols[<span class="sc">!</span><span class="fu">sapply</span>(cols, is.null)])</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co"># See what was NOT detected</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="fu">names</span>(cols[<span class="fu">sapply</span>(cols, is.null)])</span></code></pre></div>
+</div>
+<div id="common-data-issues-and-solutions" class="section level2">
+<h2>Common data issues and solutions</h2>
+<div id="issue-sex-coded-as-numeric-without-labels" class="section level3">
+<h3>Issue: Sex coded as numeric without labels</h3>
+<p>Some datasets code sex as 1/2 without clear labels. The package
+handles this automatically using the WHO STEPS convention: 1 = Male, 2 =
+Female. If your data uses a different coding, recode before analysis or
+override the column.</p>
+</div>
+<div id="issue-yesno-variables-coded-inconsistently" class="section level3">
+<h3>Issue: Yes/No variables coded inconsistently</h3>
+<p>STEPS datasets use various codings for binary variables: 1/2
+(yes/no), 0/1, “Yes”/“No”, “Y”/“N”. The <code>recode_yn()</code>
+function handles all of these automatically. It treats 1 = Yes and 2 =
+No (the WHO convention), as well as 0/1 where 1 = Yes.</p>
+</div>
+<div id="issue-glucose-values-in-mgdl-instead-of-mmoll" class="section level3">
+<h3>Issue: Glucose values in mg/dL instead of mmol/L</h3>
+<p>The package expects biochemical values in mmol/L (the WHO standard).
+If your data uses mg/dL, convert before analysis:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># Glucose: mg/dL to mmol/L (divide by 18)</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>raw<span class="sc">$</span>b5 <span class="ot">&lt;-</span> raw<span class="sc">$</span>b5 <span class="sc">/</span> <span class="dv">18</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co"># Cholesterol: mg/dL to mmol/L (divide by 38.67)</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>raw<span class="sc">$</span>b8 <span class="ot">&lt;-</span> raw<span class="sc">$</span>b8 <span class="sc">/</span> <span class="fl">38.67</span></span></code></pre></div>
+</div>
+<div id="issue-multiple-datasets-for-different-steps-steps" class="section level3">
+<h3>Issue: Multiple datasets for different STEPS steps</h3>
+<p>Some surveys store Step 1 (interview), Step 2 (measurements), and
+Step 3 (blood tests) in separate files. Merge them by respondent ID
+before importing:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>step1 <span class="ot">&lt;-</span> haven<span class="sc">::</span><span class="fu">read_spss</span>(<span class="st">&quot;step1_interview.sav&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>step2 <span class="ot">&lt;-</span> haven<span class="sc">::</span><span class="fu">read_spss</span>(<span class="st">&quot;step2_measurements.sav&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>step3 <span class="ot">&lt;-</span> haven<span class="sc">::</span><span class="fu">read_spss</span>(<span class="st">&quot;step3_biochemistry.sav&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>combined <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">left_join</span>(step1, step2, <span class="at">by =</span> <span class="st">&quot;pid&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(step3, <span class="at">by =</span> <span class="st">&quot;pid&quot;</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co"># Save combined file</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>haven<span class="sc">::</span><span class="fu">write_sav</span>(combined, <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;steps_combined.sav&quot;</span>))</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co"># Or import directly</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>raw <span class="ot">&lt;-</span> combined <span class="sc">|&gt;</span> janitor<span class="sc">::</span><span class="fu">clean_names</span>()</span></code></pre></div>
+</div>
+<div id="issue-missing-sampling-weights" class="section level3">
+<h3>Issue: Missing sampling weights</h3>
+<p>If your dataset does not include sampling weights, the package will
+proceed with equal weights (equivalent to assuming a simple random
+sample). This produces valid point estimates but confidence intervals
+may not correctly reflect the true survey design.</p>
+<p>For proper analysis, you need at minimum one weight variable. The WHO
+STEPS toolkit computes three step-specific weights (WStep1, WStep2,
+WStep3) that account for non-response at each step. Contact your survey
+statistician if weights are not in the data file.</p>
+</div>
+<div id="issue-variables-detected-as-wrong-type" class="section level3">
+<h3>Issue: Variables detected as wrong type</h3>
+<p>If a numeric variable is stored as character (common with Epi Info
+exports), the cleaning step will attempt to convert it. If conversion
+fails, the variable is set to NA with a warning message. Check the
+console for messages like “NAs introduced by coercion”.</p>
+</div>
+</div>
+<div id="pre-flight-checklist" class="section level2">
+<h2>Pre-flight checklist</h2>
+<p>Before running the analysis, verify these items:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>File format</strong>: Preferably <code>.sav</code>
+(preserves variable labels for better auto-detection). CSV works but may
+require more manual column mapping.</p></li>
+<li><p><strong>One row per respondent</strong>: The data should be in
+wide format with one row per survey participant and columns for each
+variable.</p></li>
+<li><p><strong>Age and sex present</strong>: These are the only truly
+required variables. Verify they contain reasonable values (age should be
+numeric, sex should have exactly two levels).</p></li>
+<li><p><strong>Weights present</strong>: Check for columns named
+<code>WStep1</code>, <code>WStep2</code>, <code>WStep3</code>, or
+similar. If using a single weight, ensure it maps to
+<code>weight_step1</code>.</p></li>
+<li><p><strong>Biochemical units</strong>: Glucose should be in mmol/L
+(typical values 3–15), cholesterol in mmol/L (typical values 2–10).
+Values in hundreds suggest mg/dL units that need conversion.</p></li>
+<li><p><strong>Blood pressure readings</strong>: Should be in mmHg.
+Typical SBP range is 80–250, typical DBP range is 40–150. Values outside
+this range are set to NA during cleaning.</p></li>
+<li><p><strong>No duplicate respondent IDs</strong>: If the same person
+appears multiple times, prevalence estimates will be biased.</p></li>
+<li><p><strong>Consistent coding</strong>: Binary variables should use
+the same coding scheme throughout (ideally 1 = Yes, 2 = No per WHO
+convention).</p></li>
+</ol>
+</div>
+<div id="quick-diagnostic-script" class="section level2">
+<h2>Quick diagnostic script</h2>
+<p>Run this after importing to check data quality:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">library</span>(stepssurvey)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>raw  <span class="ot">&lt;-</span> <span class="fu">import_steps_data</span>(<span class="st">&quot;my_data.sav&quot;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">detect_steps_columns</span>(raw)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co"># Summary</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Rows:&quot;</span>, <span class="fu">nrow</span>(raw), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Columns:&quot;</span>, <span class="fu">ncol</span>(raw), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Detected:&quot;</span>, <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">sapply</span>(cols, is.null)), <span class="st">&quot;/&quot;</span>, <span class="fu">length</span>(cols), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co"># Check key variables</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(cols<span class="sc">$</span>age)) {</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Age range:&quot;</span>, <span class="fu">range</span>(raw[[cols<span class="sc">$</span>age]], <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Age NAs:&quot;</span>, <span class="fu">sum</span>(<span class="fu">is.na</span>(raw[[cols<span class="sc">$</span>age]])), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>}</span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(cols<span class="sc">$</span>sex)) {</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Sex distribution:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">table</span>(raw[[cols<span class="sc">$</span>sex]], <span class="at">useNA =</span> <span class="st">&quot;ifany&quot;</span>))</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>}</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(cols<span class="sc">$</span>weight_step1)) {</span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>  wt <span class="ot">&lt;-</span> raw[[cols<span class="sc">$</span>weight_step1]]</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Weight range:&quot;</span>, <span class="fu">round</span>(<span class="fu">range</span>(wt, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Weight NAs:&quot;</span>, <span class="fu">sum</span>(<span class="fu">is.na</span>(wt)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a>}</span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co"># List undetected variables</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a>missing <span class="ot">&lt;-</span> <span class="fu">names</span>(cols[<span class="fu">sapply</span>(cols, is.null)])</span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Undetected variables (&quot;</span>, <span class="fu">length</span>(missing), <span class="st">&quot;):</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">paste</span>(<span class="st">&quot; &quot;</span>, missing, <span class="at">collapse =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+</div>
+<div id="further-reading" class="section level2">
+<h2>Further reading</h2>
+<ul>
+<li><code>vignette(&quot;stepssurvey-guide&quot;)</code> – full API
+documentation</li>
+<li><code>vignette(&quot;shiny-walkthrough&quot;)</code> – interactive Shiny app
+guide</li>
+<li><a href="https://www.who.int/teams/noncommunicable-diseases/surveillance/systems-tools/steps/manuals">WHO
+STEPS Manual, Part 4: Data Analysis</a></li>
+<li><a href="https://www.who.int/teams/noncommunicable-diseases/surveillance/systems-tools/steps/instrument">WHO
+STEPS Instrument v3.2</a></li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Abhijit Pakhare" />
+
+<meta name="date" content="2026-05-06" />
+
+<title>Validation Against WHO Official Fact Sheets</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Validation Against WHO Official Fact
+Sheets</h1>
+<h4 class="author">Abhijit Pakhare</h4>
+<h4 class="date">2026-05-06</h4>
+
+
+
+<div id="acknowledgements" class="section level2">
+<h2>Acknowledgements</h2>
+<p>This validation relies on several resources developed and maintained
+by the World Health Organization (WHO):</p>
+<ul>
+<li><p><strong>WHO STEPS instrument and methodology</strong>: The
+STEPwise Approach to NCD Risk Factor Surveillance (STEPS) was developed
+by the WHO Department of Noncommunicable Diseases. The instrument,
+survey manuals, and analysis guidelines (including the <em>STEPS Part 4:
+Guide to Physical Measurements</em> and <em>Part 5: Data Management and
+Analysis</em>) define the standard definitions and indicator
+computations used throughout this package.</p></li>
+<li><p><strong>WHO official STEPS analysis scripts</strong>: The R
+scripts maintained by WHO for STEPS data processing and databook
+generation (available at <a href="https://github.com/WorldHealthOrganization" class="uri">https://github.com/WorldHealthOrganization</a>) served as
+the authoritative reference for indicator derivation logic, survey
+design setup, weight handling, and data quality filters
+(<code>smk_cln</code>, <code>smkless_cln</code>). Key methodological
+decisions in <strong>stepssurvey</strong> — such as not trimming
+sampling weights, setting skip-pattern NAs to zero for denominator
+alignment, and applying screening-question logic for GPAQ — were
+directly informed by studying these scripts.</p></li>
+<li><p><strong>WHO STEPS country fact sheets</strong>: Published fact
+sheet values for nine countries (see table below) were used as the
+gold-standard reference estimates. These fact sheets are publicly
+available from the WHO NCD Microdata Repository (<a href="https://extranet.who.int/ncdsmicrodata" class="uri">https://extranet.who.int/ncdsmicrodata</a>).</p></li>
+<li><p><strong>Licensed STEPS microdata</strong>: The underlying survey
+microdata were accessed under license from the WHO NCD Microdata
+Repository. Use of these data is subject to the WHO STEPS data access
+agreement, and the microdata files are not redistributable.</p></li>
+</ul>
+<p>We gratefully acknowledge the national STEPS survey teams and
+coordinators in all nine validation countries for designing, conducting,
+and managing these surveys and for making the data available for
+research use through the WHO NCD Microdata Repository. The quality and
+completeness of these datasets made systematic validation possible.</p>
+<p>We also acknowledge the WHO NCD Surveillance team for developing and
+maintaining the STEPS methodology, analysis tools, and data sharing
+infrastructure that underpin this work.</p>
+</div>
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p>The <strong>stepssurvey</strong> package has been validated against
+WHO-published fact sheet values for nine national STEPS surveys spanning
+different WHO regions, time periods, and STEPS instrument versions:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Country</th>
+<th align="center">Year</th>
+<th align="center">WHO Region</th>
+<th align="center">Age range</th>
+<th align="center">Instrument</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Republic of Moldova</td>
+<td align="center">2021</td>
+<td align="center">EUR</td>
+<td align="center">18–69</td>
+<td align="center">v3.2</td>
+</tr>
+<tr class="even">
+<td align="left">Mongolia</td>
+<td align="center">2019</td>
+<td align="center">WPR</td>
+<td align="center">15–69</td>
+<td align="center">v3.2</td>
+</tr>
+<tr class="odd">
+<td align="left">Georgia</td>
+<td align="center">2016</td>
+<td align="center">EUR</td>
+<td align="center">18–69</td>
+<td align="center">v3.1</td>
+</tr>
+<tr class="even">
+<td align="left">Afghanistan</td>
+<td align="center">2018</td>
+<td align="center">EMR</td>
+<td align="center">18–69</td>
+<td align="center">v3.2</td>
+</tr>
+<tr class="odd">
+<td align="left">Algeria</td>
+<td align="center">2016</td>
+<td align="center">AFR</td>
+<td align="center">18–69</td>
+<td align="center">v3.1</td>
+</tr>
+<tr class="even">
+<td align="left">Ukraine</td>
+<td align="center">2019</td>
+<td align="center">EUR</td>
+<td align="center">18–69</td>
+<td align="center">v3.2</td>
+</tr>
+<tr class="odd">
+<td align="left">Ecuador</td>
+<td align="center">2018</td>
+<td align="center">AMR</td>
+<td align="center">18–69</td>
+<td align="center">v3.2</td>
+</tr>
+<tr class="even">
+<td align="left">Cabo Verde</td>
+<td align="center">2020</td>
+<td align="center">AFR</td>
+<td align="center">18–69</td>
+<td align="center">v3.2</td>
+</tr>
+<tr class="odd">
+<td align="left">Bahamas</td>
+<td align="center">2019</td>
+<td align="center">AMR</td>
+<td align="center">18–69</td>
+<td align="center">v3.2</td>
+</tr>
+</tbody>
+</table>
+<p>For each country, the package pipeline (import -&gt; detect -&gt;
+clean -&gt; survey design -&gt; indicator computation) was run
+end-to-end and results compared with the “Both Sexes” estimates
+published in the corresponding WHO STEPS country fact sheet.</p>
+</div>
+<div id="validation-criteria" class="section level2">
+<h2>Validation criteria</h2>
+<p>Two complementary criteria were used to judge agreement:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Point-estimate match</strong> — the package estimate falls
+within 1.0 percentage point (pp) of the fact sheet value for
+proportions, or 1.0 unit for continuous measures (BMI, SBP,
+cholesterol).</li>
+<li><strong>Confidence-interval overlap</strong> — the 95 % confidence
+intervals from the package and the fact sheet share at least one common
+value.</li>
+</ol>
+<p>The 1 pp tolerance accounts for rounding at different stages and
+minor differences in the treatment of edge cases (e.g. “don’t know”
+responses coded as 77 or 88).</p>
+</div>
+<div id="indicators-compared" class="section level2">
+<h2>Indicators compared</h2>
+<p>Up to 17 indicators were compared per country, covering all three
+STEPS Steps:</p>
+<p><strong>Step 1 — Behavioural risk factors:</strong> current tobacco
+use, current smoking, second-hand smoke exposure (home and workplace),
+current alcohol use (past 30 days), heavy episodic drinking,
+insufficient fruit and vegetable consumption, insufficient physical
+activity.</p>
+<p><strong>Step 2 — Physical measurements:</strong> mean BMI, overweight
+(BMI &gt;= 25), obesity (BMI &gt;= 30), mean systolic blood pressure,
+raised blood pressure or on medication.</p>
+<p><strong>Step 3 — Biochemical measurements:</strong> mean total
+cholesterol, raised cholesterol or on medication, raised fasting glucose
+or on medication, impaired fasting glucose.</p>
+<p>Not all indicators were available in every country fact sheet. Some
+fact sheets omit second-hand smoke, and the Bahamas fact sheet reports
+Step 3 biochemical measurements as unweighted estimates (response rate
+&lt; 60 %), so those were excluded from comparison.</p>
+</div>
+<div id="results-summary" class="section level2">
+<h2>Results summary</h2>
+<table>
+<caption>Validation summary: stepssurvey vs. WHO fact sheets (9
+countries)</caption>
+<colgroup>
+<col width="22%" />
+<col width="28%" />
+<col width="17%" />
+<col width="16%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Country</th>
+<th align="center">Indicators compared</th>
+<th align="center">Within 1 pp</th>
+<th align="center">CI overlap</th>
+<th align="center">Match rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Moldova 2021</td>
+<td align="center">17</td>
+<td align="center">16</td>
+<td align="center">17</td>
+<td align="center">94%</td>
+</tr>
+<tr class="even">
+<td align="left">Mongolia 2019</td>
+<td align="center">15</td>
+<td align="center">15</td>
+<td align="center">15</td>
+<td align="center">100%</td>
+</tr>
+<tr class="odd">
+<td align="left">Georgia 2016</td>
+<td align="center">15</td>
+<td align="center">15</td>
+<td align="center">15</td>
+<td align="center">100%</td>
+</tr>
+<tr class="even">
+<td align="left">Afghanistan 2018</td>
+<td align="center">14</td>
+<td align="center">14</td>
+<td align="center">14</td>
+<td align="center">100%</td>
+</tr>
+<tr class="odd">
+<td align="left">Algeria 2016</td>
+<td align="center">14</td>
+<td align="center">14</td>
+<td align="center">14</td>
+<td align="center">100%</td>
+</tr>
+<tr class="even">
+<td align="left">Ukraine 2019</td>
+<td align="center">14</td>
+<td align="center">13</td>
+<td align="center">14</td>
+<td align="center">93%</td>
+</tr>
+<tr class="odd">
+<td align="left">Ecuador 2018</td>
+<td align="center">14</td>
+<td align="center">13</td>
+<td align="center">14</td>
+<td align="center">93%</td>
+</tr>
+<tr class="even">
+<td align="left">Cabo Verde 2020</td>
+<td align="center">15</td>
+<td align="center">14</td>
+<td align="center">15</td>
+<td align="center">93%</td>
+</tr>
+<tr class="odd">
+<td align="left">Bahamas 2019</td>
+<td align="center">10</td>
+<td align="center">9</td>
+<td align="center">10</td>
+<td align="center">90%</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>TOTAL</strong></td>
+<td align="center">128</td>
+<td align="center">123</td>
+<td align="center">128</td>
+<td align="center"><strong>96%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Overall, <strong>123 of 128 indicators (96 %) match within 1
+pp</strong>, and <strong>all 128 (100 %) have overlapping confidence
+intervals</strong>. The five remaining mismatches are small (1.0–2.2 pp)
+and all have overlapping CIs, suggesting they reflect minor
+methodological differences rather than errors in the package.</p>
+</div>
+<div id="detailed-results-by-country" class="section level2">
+<h2>Detailed results by country</h2>
+<div id="moldova-2021" class="section level3">
+<h3>Moldova 2021</h3>
+<table>
+<caption>Moldova 2021: 16/17 within 1 pp, 17/17 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current tobacco use</td>
+<td align="right">27.7</td>
+<td align="right">29.9</td>
+<td align="right">-2.2</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current smoking</td>
+<td align="right">27.6</td>
+<td align="right">27.6</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Second-hand smoke (home)</td>
+<td align="right">23.3</td>
+<td align="right">23.2</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Second-hand smoke (work)</td>
+<td align="right">26.4</td>
+<td align="right">26.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">63.2</td>
+<td align="right">63.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">13.8</td>
+<td align="right">13.8</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">63.2</td>
+<td align="right">63.4</td>
+<td align="right">-0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient physical activity</td>
+<td align="right">9.1</td>
+<td align="right">9.1</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">63.9</td>
+<td align="right">63.9</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">22.7</td>
+<td align="right">22.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised BP or on meds</td>
+<td align="right">35.0</td>
+<td align="right">34.8</td>
+<td align="right">0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">6.3</td>
+<td align="right">6.3</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">28.4</td>
+<td align="right">27.7</td>
+<td align="right">0.7</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">9.9</td>
+<td align="right">9.9</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean BMI</td>
+<td align="right">26.9</td>
+<td align="right">26.9</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean SBP</td>
+<td align="right">129.2</td>
+<td align="right">129.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean total cholesterol</td>
+<td align="right">4.4</td>
+<td align="right">4.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The single mismatch is <strong>current tobacco use</strong> (–2.2
+pp). The confidence intervals overlap (ours: 25.6–29.8 vs. WHO:
+27.7–32.1), suggesting the difference may reflect rounding or a slightly
+different indicator definition in the published fact sheet.</p>
+</div>
+<div id="mongolia-2019" class="section level3">
+<h3>Mongolia 2019</h3>
+<table>
+<caption>Mongolia 2019: 15/15 within 1 pp, 15/15 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current tobacco use</td>
+<td align="right">25.0</td>
+<td align="right">24.2</td>
+<td align="right">0.8</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current smoking (daily)</td>
+<td align="right">21.6</td>
+<td align="right">21.6</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">34.8</td>
+<td align="right">34.8</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">20.2</td>
+<td align="right">19.8</td>
+<td align="right">0.4</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">83.2</td>
+<td align="right">83.4</td>
+<td align="right">-0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient physical activity</td>
+<td align="right">22.5</td>
+<td align="right">21.9</td>
+<td align="right">0.6</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">49.3</td>
+<td align="right">49.4</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">18.5</td>
+<td align="right">18.5</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised BP or on meds (130/80)</td>
+<td align="right">44.3</td>
+<td align="right">44.0</td>
+<td align="right">0.3</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">8.3</td>
+<td align="right">8.3</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">27.8</td>
+<td align="right">27.8</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">17.4</td>
+<td align="right">17.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean BMI</td>
+<td align="right">25.6</td>
+<td align="right">25.5</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean SBP</td>
+<td align="right">120.5</td>
+<td align="right">120.5</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean total cholesterol</td>
+<td align="right">4.4</td>
+<td align="right">4.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Mongolia uses a raised blood-pressure threshold of <strong>130/80
+mmHg</strong> (rather than the standard 140/90), and the age range
+begins at 15 (rather than 18). Second-hand smoke indicators were not
+reported in the Mongolia fact sheet.</p>
+<p>Note: the Mongolia WHO fact sheet reports <strong>daily
+smoking</strong> under the “current smoking” label. The package computes
+both any-current and daily smoking; the daily-smoking variable is used
+for this comparison.</p>
+</div>
+<div id="georgia-2016" class="section level3">
+<h3>Georgia 2016</h3>
+<table>
+<caption>Georgia 2016: 15/15 within 1 pp, 15/15 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current tobacco use</td>
+<td align="right">31.1</td>
+<td align="right">31.0</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current smoking (daily)</td>
+<td align="right">28.0</td>
+<td align="right">28.0</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">39.0</td>
+<td align="right">39.1</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">18.7</td>
+<td align="right">18.3</td>
+<td align="right">0.4</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">62.9</td>
+<td align="right">63.0</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient physical activity</td>
+<td align="right">18.2</td>
+<td align="right">17.4</td>
+<td align="right">0.8</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">64.6</td>
+<td align="right">64.6</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">33.4</td>
+<td align="right">33.2</td>
+<td align="right">0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised BP or on meds</td>
+<td align="right">37.7</td>
+<td align="right">37.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">4.5</td>
+<td align="right">4.5</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">27.7</td>
+<td align="right">27.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">2.0</td>
+<td align="right">2.0</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean BMI</td>
+<td align="right">28.2</td>
+<td align="right">28.1</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean SBP</td>
+<td align="right">129.4</td>
+<td align="right">129.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean total cholesterol</td>
+<td align="right">4.3</td>
+<td align="right">4.3</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>As with Mongolia, the Georgia WHO fact sheet reports <strong>daily
+smoking</strong> under the “current smoking” label. Second-hand smoke
+indicators were not reported in the Georgia fact sheet.</p>
+</div>
+<div id="afghanistan-2018" class="section level3">
+<h3>Afghanistan 2018</h3>
+<table>
+<caption>Afghanistan 2018: 14/14 within 1 pp, 14/14 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current smoking</td>
+<td align="right">8.6</td>
+<td align="right">8.6</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">0.2</td>
+<td align="right">0.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">0.1</td>
+<td align="right">0.1</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">97.3</td>
+<td align="right">97.3</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient physical activity</td>
+<td align="right">26.6</td>
+<td align="right">26.5</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">42.7</td>
+<td align="right">42.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">17.2</td>
+<td align="right">17.0</td>
+<td align="right">0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised BP or on meds</td>
+<td align="right">29.2</td>
+<td align="right">29.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">9.2</td>
+<td align="right">9.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">17.8</td>
+<td align="right">18.1</td>
+<td align="right">-0.3</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">4.9</td>
+<td align="right">4.7</td>
+<td align="right">0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean BMI</td>
+<td align="right">25.2</td>
+<td align="right">25.1</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean SBP</td>
+<td align="right">125.5</td>
+<td align="right">125.5</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean total cholesterol</td>
+<td align="right">3.8</td>
+<td align="right">3.8</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>All 14 comparable indicators match within 1 pp. The Afghanistan fact
+sheet reports cholesterol in mg/dl; the package auto-converts to mmol/L,
+and the raised-cholesterol threshold was aligned to 4.914 mmol/L (= 190
+mg/dl) to match the WHO definition.</p>
+</div>
+<div id="algeria-2016" class="section level3">
+<h3>Algeria 2016</h3>
+<table>
+<caption>Algeria 2016: 14/14 within 1 pp, 14/14 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current smoking</td>
+<td align="right">16.4</td>
+<td align="right">16.5</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">2.1</td>
+<td align="right">2.1</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">1.3</td>
+<td align="right">1.3</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">85.2</td>
+<td align="right">85.3</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient physical activity</td>
+<td align="right">23.7</td>
+<td align="right">23.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">55.5</td>
+<td align="right">55.6</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">21.9</td>
+<td align="right">21.8</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised BP or on meds</td>
+<td align="right">23.7</td>
+<td align="right">23.6</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">8.8</td>
+<td align="right">9.0</td>
+<td align="right">-0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">23.5</td>
+<td align="right">24.0</td>
+<td align="right">-0.5</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">8.6</td>
+<td align="right">8.2</td>
+<td align="right">0.4</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean BMI</td>
+<td align="right">26.4</td>
+<td align="right">26.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean SBP</td>
+<td align="right">126.4</td>
+<td align="right">126.3</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean total cholesterol</td>
+<td align="right">4.2</td>
+<td align="right">4.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>All 14 comparable indicators match within 1 pp.</p>
+</div>
+<div id="ukraine-2019" class="section level3">
+<h3>Ukraine 2019</h3>
+<table>
+<caption>Ukraine 2019: 13/14 within 1 pp, 14/14 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current smoking</td>
+<td align="right">33.7</td>
+<td align="right">33.9</td>
+<td align="right">-0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">55.5</td>
+<td align="right">55.6</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">20.3</td>
+<td align="right">19.7</td>
+<td align="right">0.6</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">66.1</td>
+<td align="right">66.4</td>
+<td align="right">-0.3</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient physical activity</td>
+<td align="right">10.7</td>
+<td align="right">10.0</td>
+<td align="right">0.7</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">59.1</td>
+<td align="right">59.0</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">24.9</td>
+<td align="right">24.8</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised BP or on meds</td>
+<td align="right">36.7</td>
+<td align="right">34.8</td>
+<td align="right">1.9</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">7.1</td>
+<td align="right">7.1</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">40.7</td>
+<td align="right">40.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">9.0</td>
+<td align="right">8.8</td>
+<td align="right">0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean BMI</td>
+<td align="right">26.9</td>
+<td align="right">26.8</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean SBP</td>
+<td align="right">129.2</td>
+<td align="right">129.1</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean total cholesterol</td>
+<td align="right">4.7</td>
+<td align="right">4.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The single mismatch is <strong>raised BP or on meds</strong> (+1.9
+pp). The CIs overlap (ours: 33.7–39.6 vs. WHO: 31.2–38.4), suggesting a
+minor difference in medication question coding.</p>
+</div>
+<div id="ecuador-2018" class="section level3">
+<h3>Ecuador 2018</h3>
+<table>
+<caption>Ecuador 2018: 13/14 within 1 pp, 14/14 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current smoking</td>
+<td align="right">13.7</td>
+<td align="right">13.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">39.3</td>
+<td align="right">39.3</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">24.1</td>
+<td align="right">23.8</td>
+<td align="right">0.3</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">94.6</td>
+<td align="right">94.6</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient physical activity</td>
+<td align="right">17.8</td>
+<td align="right">17.8</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">63.6</td>
+<td align="right">63.6</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">25.7</td>
+<td align="right">25.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised BP or on meds</td>
+<td align="right">20.5</td>
+<td align="right">19.8</td>
+<td align="right">0.7</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">6.9</td>
+<td align="right">7.1</td>
+<td align="right">-0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">33.7</td>
+<td align="right">34.7</td>
+<td align="right">-1.0</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">8.3</td>
+<td align="right">7.8</td>
+<td align="right">0.5</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean BMI</td>
+<td align="right">27.2</td>
+<td align="right">27.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean SBP</td>
+<td align="right">119.7</td>
+<td align="right">119.7</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean total cholesterol</td>
+<td align="right">4.4</td>
+<td align="right">4.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The single mismatch is <strong>raised cholesterol or on meds</strong>
+(–1.0 pp, right at the threshold boundary). The CIs overlap (ours:
+31.7–35.8 vs. WHO: 32.6–36.8).</p>
+</div>
+<div id="cabo-verde-2020" class="section level3">
+<h3>Cabo Verde 2020</h3>
+<table>
+<caption>Cabo Verde 2020: 14/15 within 1 pp, 15/15 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current smoking</td>
+<td align="right">9.6</td>
+<td align="right">9.6</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Second-hand smoke (work)</td>
+<td align="right">15.0</td>
+<td align="right">15.0</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">45.0</td>
+<td align="right">45.0</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">17.5</td>
+<td align="right">17.5</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">77.3</td>
+<td align="right">79.0</td>
+<td align="right">-1.7</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient physical activity</td>
+<td align="right">31.6</td>
+<td align="right">31.8</td>
+<td align="right">-0.2</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">44.2</td>
+<td align="right">44.2</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">14.3</td>
+<td align="right">14.3</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised BP or on meds</td>
+<td align="right">31.1</td>
+<td align="right">30.8</td>
+<td align="right">0.3</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised glucose or on meds</td>
+<td align="right">3.6</td>
+<td align="right">3.7</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Raised cholesterol or on meds</td>
+<td align="right">17.9</td>
+<td align="right">18.8</td>
+<td align="right">-0.9</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Impaired fasting glucose</td>
+<td align="right">2.4</td>
+<td align="right">2.3</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean BMI</td>
+<td align="right">25.1</td>
+<td align="right">25.1</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean SBP</td>
+<td align="right">128.8</td>
+<td align="right">128.8</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean total cholesterol</td>
+<td align="right">4.0</td>
+<td align="right">4.0</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The single mismatch is <strong>insufficient fruit/veg</strong> (–1.7
+pp). The CIs overlap (ours: 75.3–79.4 vs. WHO: 77.1–80.9). The Cabo
+Verde fact sheet is one of the few that also reports second-hand smoke
+at work, which matched exactly.</p>
+</div>
+<div id="bahamas-2019" class="section level3">
+<h3>Bahamas 2019</h3>
+<table>
+<caption>Bahamas 2019: 9/10 within 1 pp, 10/10 CI overlap</caption>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="8%" />
+<col width="7%" />
+<col width="10%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Indicator</th>
+<th align="right">Ours</th>
+<th align="right">WHO</th>
+<th align="right">Diff</th>
+<th align="center">Match</th>
+<th align="center">CI_Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Current smoking</td>
+<td align="right">17.4</td>
+<td align="right">17.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Current alcohol (30 d)</td>
+<td align="right">49.5</td>
+<td align="right">49.6</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Heavy episodic drinking</td>
+<td align="right">18.1</td>
+<td align="right">17.6</td>
+<td align="right">0.5</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Insufficient fruit/veg</td>
+<td align="right">85.0</td>
+<td align="right">85.3</td>
+<td align="right">-0.3</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Insufficient physical activity</td>
+<td align="right">30.1</td>
+<td align="right">30.2</td>
+<td align="right">-0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Overweight (BMI &gt;= 25)</td>
+<td align="right">71.7</td>
+<td align="right">71.6</td>
+<td align="right">0.1</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Obese (BMI &gt;= 30)</td>
+<td align="right">44.5</td>
+<td align="right">43.6</td>
+<td align="right">0.9</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Raised BP or on meds</td>
+<td align="right">35.3</td>
+<td align="right">36.7</td>
+<td align="right">-1.4</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Mean BMI</td>
+<td align="right">30.6</td>
+<td align="right">29.8</td>
+<td align="right">0.8</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Mean SBP</td>
+<td align="right">125.4</td>
+<td align="right">125.4</td>
+<td align="right">0.0</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The single mismatch is <strong>raised BP or on meds</strong> (–1.4
+pp). Step 3 biochemical indicators were excluded from comparison because
+the Bahamas fact sheet reports them as unweighted estimates (Step 3
+response rate was below 60 %).</p>
+</div>
+</div>
+<div id="analysis-of-mismatches" class="section level2">
+<h2>Analysis of mismatches</h2>
+<p>Across all nine countries, only five of 128 indicators exceed the 1
+pp tolerance. The mismatches are:</p>
+<p><strong>Current tobacco use</strong> (Moldova –2.2 pp): the largest
+remaining mismatch. The confidence intervals overlap, suggesting a
+slightly different indicator definition in the published fact sheet
+(e.g. whether smokeless tobacco is included).</p>
+<p><strong>Raised blood pressure or on medication</strong> (Ukraine
++1.9, Bahamas –1.4): the mismatches are in opposite directions,
+suggesting country-specific differences in how the medication question
+is coded rather than a systematic package issue.</p>
+<p><strong>Raised cholesterol or on medication</strong> (Ecuador –1.0
+pp): right at the 1 pp threshold boundary. The CIs overlap.</p>
+<p><strong>Insufficient fruit/veg</strong> (Cabo Verde –1.7 pp): the CIs
+overlap.</p>
+<p>All five mismatches have overlapping 95 % confidence intervals,
+confirming that the differences are not statistically significant at
+conventional levels.</p>
+</div>
+<div id="key-methodological-alignments" class="section level2">
+<h2>Key methodological alignments</h2>
+<p>During validation, several methodological details were identified
+where alignment with the WHO official analysis scripts was essential for
+reproducibility:</p>
+<p><strong>Survey design.</strong> Sampling weights are used as-is
+without trimming, matching the WHO official STEPS analysis scripts. Lone
+PSUs are handled with
+<code>options(survey.lonely.psu = &quot;adjust&quot;)</code>.</p>
+<p><strong>Alcohol skip patterns.</strong> Non-drinkers who skip the
+heavy-episodic drinking question (A9) are coded as <code>FALSE</code>
+(not <code>NA</code>), ensuring the denominator covers the total
+population rather than only current drinkers.</p>
+<p><strong>Physical activity screening questions.</strong> GPAQ
+screening questions (P1, P4, P7, P10, P13) where the respondent answers
+“No” set the domain contribution to zero, rather than leaving it as
+<code>NA</code>. Special codes 77 and 88 (“don’t know” / “refused”) are
+cleaned to <code>NA</code>.</p>
+<p><strong>Diet zero-days handling.</strong> When a respondent reports
+eating fruit or vegetables on zero days per week, the servings-per-day
+variable (which is skipped and therefore <code>NA</code>) is set to zero
+rather than excluded from the denominator.</p>
+<p><strong>Configurable blood-pressure thresholds.</strong> The package
+supports custom SBP/DBP thresholds via
+<code>clean_steps_data(bp_sbp_threshold, bp_dbp_threshold)</code>,
+needed because some countries (e.g. Mongolia) use thresholds other than
+the standard 140/90.</p>
+<p><strong>Cholesterol unit conversion and threshold alignment.</strong>
+Some country datasets store cholesterol in mg/dl rather than mmol/L. The
+package auto-detects units and converts to mmol/L. For validation, the
+raised-cholesterol threshold was set to 4.914 mmol/L (= 190 mg/dl, the
+WHO standard) rather than the default 5.0 mmol/L, aligning with the WHO
+fact sheet definition.</p>
+<p><strong>Physical activity data quality (P_clean).</strong> Following
+the WHO GPAQ Analysis Guide, respondents with inconsistent physical
+activity data are excluded from all PA computations. Specifically, if a
+respondent answers “Yes” to a GPAQ screening question (e.g. “Do you do
+vigorous work?”) but has missing or invalid follow-up data for that
+domain, all PA variables are set to <code>NA</code>. Additionally, if
+any single domain reports more than 960 minutes (16 hours) per day, all
+PA data for that respondent is invalidated. Without this cleaning,
+partial domain data would be silently dropped by
+<code>rowSums(na.rm = TRUE)</code>, underestimating total PA and
+systematically inflating the <code>insufficient_pa</code> indicator.</p>
+<p><strong>Data quality filters.</strong> The WHO <code>smk_cln</code>
+filter is applied: logically inconsistent tobacco respondents (e.g. “I
+currently smoke” combined with “I never smoked in the past”) are
+excluded from the tobacco denominator.</p>
+<p><strong>Tobacco indicator mapping.</strong> WHO fact sheets vary in
+which tobacco indicator they report under “current smoking”: some report
+daily smoking (Mongolia, Georgia), while others report any-frequency
+tobacco smoking (Afghanistan, Algeria, Ukraine, Ecuador, Cabo Verde,
+Bahamas). The package computes all variants and the appropriate one is
+used for each country comparison.</p>
+<p><strong>Column mapping.</strong> Country datasets often use
+non-standard variable names. The package’s
+<code>read_column_mapping()</code> function and Excel mapping template
+were used to handle datasets where auto-detection required manual
+overrides.</p>
+</div>
+<div id="running-the-validation-yourself" class="section level2">
+<h2>Running the validation yourself</h2>
+<p>The full validation script is included in the package at
+<code>inst/validation/validate_all.R</code>. To run it, you need the
+licensed STEPS microdata files placed in a
+<code>STEPS Licensed Datasets</code> directory alongside the
+package:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(stepssurvey)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="do">## Run from the package source directory</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">system.file</span>(<span class="st">&quot;validation&quot;</span>, <span class="st">&quot;validate_all.R&quot;</span>, <span class="at">package =</span> <span class="st">&quot;stepssurvey&quot;</span>))</span></code></pre></div>
+<p>Per-country results are saved as CSV files in
+<code>inst/validation/</code>.</p>
+</div>
+<div id="reproducibility-notes" class="section level2">
+<h2>Reproducibility notes</h2>
+<p>The validation was performed with R 4.5.1, using survey package
+version 4.5, and stepssurvey version 0.1.0.</p>
+<p>The licensed STEPS microdata files are not redistributable and are
+therefore not included in the package. Researchers with access to the
+WHO STEPS microdata repository can request datasets for the nine
+countries listed above and reproduce these results independently.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<ol style="list-style-type: decimal">
+<li><p>World Health Organization. (2017). <em>WHO STEPS Surveillance
+Manual: The WHO STEPwise Approach to Noncommunicable Disease Risk Factor
+Surveillance.</em> Geneva: WHO. <a href="https://www.who.int/teams/noncommunicable-diseases/surveillance/systems-tools/steps" class="uri">https://www.who.int/teams/noncommunicable-diseases/surveillance/systems-tools/steps</a></p></li>
+<li><p>World Health Organization. <em>WHO NCD Microdata Repository:
+STEPS Survey Data.</em> <a href="https://extranet.who.int/ncdsmicrodata" class="uri">https://extranet.who.int/ncdsmicrodata</a></p></li>
+<li><p>World Health Organization. <em>STEPS data analysis scripts
+(R).</em> GitHub repository. <a href="https://github.com/WorldHealthOrganization" class="uri">https://github.com/WorldHealthOrganization</a></p></li>
+<li><p>Republic of Moldova STEPS Survey 2021. <em>WHO NCD Country Fact
+Sheet.</em> Geneva: WHO, 2022.</p></li>
+<li><p>Mongolia STEPS Survey 2019. <em>WHO NCD Country Fact Sheet.</em>
+Geneva: WHO, 2020.</p></li>
+<li><p>Georgia STEPS Survey 2016. <em>WHO NCD Country Fact Sheet.</em>
+Geneva: WHO, 2017.</p></li>
+<li><p>Afghanistan STEPS Survey 2018. <em>WHO NCD Country Fact
+Sheet.</em> Geneva: WHO, 2019.</p></li>
+<li><p>Algeria STEPS Survey 2016. <em>WHO NCD Country Fact Sheet.</em>
+Geneva: WHO, 2017.</p></li>
+<li><p>Ukraine STEPS Survey 2019. <em>WHO NCD Country Fact Sheet.</em>
+Geneva: WHO, 2020.</p></li>
+<li><p>Ecuador STEPS Survey 2018. <em>WHO NCD Country Fact Sheet.</em>
+Geneva: WHO, 2019.</p></li>
+<li><p>Cabo Verde STEPS Survey 2020. <em>WHO NCD Country Fact
+Sheet.</em> Geneva: WHO, 2021.</p></li>
+<li><p>Bahamas STEPS Survey 2019. <em>WHO NCD Country Fact Sheet.</em>
+Geneva: WHO, 2020.</p></li>
+<li><p>Lumley, T. (2004). Analysis of complex survey samples.
+<em>Journal of Statistical Software</em>, 9(8), 1–19. R package
+<strong>survey</strong> version 4.5.</p></li>
+</ol>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
